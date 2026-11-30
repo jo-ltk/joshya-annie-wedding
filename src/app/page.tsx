@@ -4,6 +4,7 @@ import { InviteProvider } from "@/components/InviteProvider";
 import { MusicButton } from "@/components/MusicButton";
 import { Petals } from "@/components/Petals";
 import { Toast } from "@/components/Toast";
+import { TouchBloom } from "@/components/TouchBloom";
 import { Celebration } from "@/components/sections/Celebration";
 import { Countdown } from "@/components/sections/Countdown";
 import { DressCode } from "@/components/sections/DressCode";
@@ -41,6 +42,7 @@ export default function Home() {
       <MusicButton />
       <Toast />
       <Petals />
+      <TouchBloom />
     </InviteProvider>
   );
 }

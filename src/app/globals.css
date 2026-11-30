@@ -1846,3 +1846,11 @@ video::-webkit-media-controls-overlay-play-button {
     display: none;
   }
 }
+
+/* touch / pointer petal spark */
+.touch-bloom {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+}
