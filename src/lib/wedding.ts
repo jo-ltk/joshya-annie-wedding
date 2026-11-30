@@ -49,6 +49,30 @@ export const programme: ProgrammeItem[] = [
   { time: "After the ceremony", name: "Wedding Lunch", icon: "dinner" },
 ];
 
+export type TravelItem = { mode: "air" | "train" | "car"; title: string; place: string; details: string };
+
+/** Getting There — distances and times are approximate; adjust as needed. */
+export const travel: TravelItem[] = [
+  {
+    mode: "air",
+    title: "By Air",
+    place: "Cochin Airport",
+    details: "Cochin International Airport (COK) is about 45 km away — roughly 1 hour 15 minutes by taxi.",
+  },
+  {
+    mode: "train",
+    title: "By Train",
+    place: "Aluva · Ernakulam",
+    details: "Aluva or Ernakulam Junction stations are both about 45 km away — around 1 hour 15 minutes by taxi or bus.",
+  },
+  {
+    mode: "car",
+    title: "By Car",
+    place: "Valakom",
+    details: "Eden Convention Centre is in Valakom, just outside Muvattupuzha town. Tap below for directions.",
+  },
+];
+
 /** Where to Stay — hidden until hotel details are confirmed. Set `show` to true once filled in. */
 export const stay = {
   show: false,
@@ -92,6 +116,7 @@ export const navSections = [
   { id: "story", label: "Our Story" },
   { id: "celebration", label: "Celebration" },
   { id: "the-day", label: "The Day" },
+  { id: "travel", label: "Travel" },
   { id: "dress-code", label: "Dress Code" },
   { id: "note", label: "A Little Note" },
   { id: "with-love", label: "With Love" },

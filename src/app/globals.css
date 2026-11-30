@@ -1031,6 +1031,59 @@ video::-webkit-media-controls-overlay-play-button {
 }
 
 /* ==========================================================================
+   Getting there — same olive card as The Celebration
+   ========================================================================== */
+.travel-art img {
+  width: 100%;
+  height: auto;
+}
+.travel-card {
+  padding-top: 34px;
+}
+.travel-mode {
+  padding: 4px 6px 6px;
+}
+.travel-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 238, 220, 0.55);
+  background: rgba(255, 255, 255, 0.06);
+}
+.travel-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: #fffdf2;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.celeb-card .travel-mode .eyebrow {
+  margin: 0;
+}
+.travel-place {
+  font-family: var(--script);
+  font-size: 30px;
+  line-height: 1.25;
+  color: #fffdf2;
+  margin-top: 8px;
+}
+.celeb-card .travel-mode p:not(.eyebrow) {
+  margin-top: 8px;
+  font-size: 17.5px;
+}
+.travel-card .rule {
+  margin: 24px auto;
+}
+.travel-card .map-link {
+  margin-top: 28px;
+}
+
+/* ==========================================================================
    Where to stay (hidden until confirmed)
    ========================================================================== */
 .stay-grid {

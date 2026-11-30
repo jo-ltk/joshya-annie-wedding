@@ -14,6 +14,7 @@ import { Hero } from "@/components/sections/Hero";
 import { IntroBand } from "@/components/sections/IntroBand";
 import { LittleNote } from "@/components/sections/LittleNote";
 import { Story } from "@/components/sections/Story";
+import { Travel } from "@/components/sections/Travel";
 import { TheDay } from "@/components/sections/TheDay";
 import { Welcome } from "@/components/sections/Welcome";
 import { WhereToStay } from "@/components/sections/WhereToStay";
@@ -32,6 +33,7 @@ export default function Home() {
         <Story />
         <Celebration />
         <TheDay />
+        <Travel />
         <DressCode />
         <WhereToStay />
         <LittleNote />
