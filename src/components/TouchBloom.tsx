@@ -3,48 +3,51 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Romantic touch bloom: where a finger lands, a soft glow opens, a small blossom unfurls,
- * and a handful of rose petals drift slowly away, swaying as they fall, with a few golden
- * glints twinkling around them. A swipe leaves a gentle trail of petals.
- *
- * One canvas, passive listeners only, so it never blocks scrolling.
+ * Touch / click blossom — calm and slow:
+ * 1. a small pastel flower softly opens where you touch (~1.4s)
+ * 2. it rests a moment
+ * 3. its petals let go one by one and float down slowly, swaying, like the petals falling from the top
+ * A swipe (or mouse drag) simply lets a few loose petals go along the path.
+ * One canvas, passive listeners only, so scrolling is never affected.
  */
 
-const PETAL_COLOURS = ["#F4C7D0", "#EFB4C1", "#E8A0B1", "#F7D9CF", "#FBE6E4", "#DE8FA2"];
-const MAX = 160;
+// pastel tones from the site palette: rose, blush, peach, cream, sky, sage
+const COLOURS = ["#F2C4CC", "#EBB3BE", "#F4CDD6", "#F6DCCB", "#E9C6A5", "#FFF6EE", "#D4E3EE", "#DCE4CC"];
 
-type Kind = "petal" | "bloom" | "glow" | "glint";
-type P = {
-  kind: Kind;
+const OPEN = 1.4; // seconds for the flower to open
+const REST = 0.7; // seconds it stays open before the petals let go
+const GAP = 0.3; // seconds between each petal letting go
+const N = 5; // petals per flower
+
+type Petal = {
   x: number;
   y: number;
   vx: number;
   vy: number;
   rot: number;
   vr: number;
-  size: number;
   age: number;
   life: number;
+  size: number;
   colour: string;
   phase: number;
 };
+type Flower = { x: number; y: number; age: number; size: number; colour: string; spin: number; released: number };
 
-const easeOutBack = (t: number) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
-const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 export function TouchBloom() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
-    // a rose petal, ~13 units tall, origin at its centre
-    const petal = new Path2D("M0 -6.5C3.6 -3.6 5.2 0.6 2.7 4.6 1.4 6.6 -1.4 6.6 -2.7 4.6 -5.2 0.6 -3.6 -3.6 0 -6.5Z");
-    const vein = new Path2D("M0 -4.8C0.4 -1 0.3 2 0 5");
+    // same petal shape as the falling petals (10 x 13 box)
+    const shape = new Path2D("M5 0C8.5 3 10 7 7.6 11 6.3 13 3.7 13 2.4 11 0 7 1.5 3 5 0Z");
+    const vein = new Path2D("M5 1.5V11");
 
     let w = 0;
     let h = 0;
@@ -61,249 +64,174 @@ export function TouchBloom() {
     resize();
     window.addEventListener("resize", resize);
 
-    const parts: P[] = [];
+    const flowers: Flower[] = [];
+    const petals: Petal[] = [];
     let raf = 0;
     let last = 0;
 
-    const add = (p: Omit<P, "age">) => {
-      if (parts.length >= MAX) {
-        const i = parts.findIndex((q) => q.kind === "petal" || q.kind === "glint");
-        parts.splice(i < 0 ? 0 : i, 1);
-      }
-      parts.push({ ...p, age: 0 });
+    const wake = () => {
       if (!raf) {
         last = performance.now();
         raf = requestAnimationFrame(tick);
       }
     };
 
-    const addPetal = (x: number, y: number, speed: number, delay = 0) => {
-      const a = rand(0, Math.PI * 2);
-      const v = rand(0.6, 1) * speed;
-      add({
-        kind: "petal",
-        x: x + Math.cos(a) * 6,
-        y: y + Math.sin(a) * 6,
-        vx: Math.cos(a) * v,
-        vy: Math.sin(a) * v - speed * 0.55, // lift up first, then float down
-        rot: a + Math.PI / 2,
-        vr: rand(-1.1, 1.1),
-        size: rand(10, 16),
-        life: rand(3.4, 4.8) + delay,
-        colour: PETAL_COLOURS[(Math.random() * PETAL_COLOURS.length) | 0],
-        phase: rand(0, Math.PI * 2) - delay * 10, // negative phase = not yet released
-      });
-    };
-
-    const addGlint = (x: number, y: number, spread: number) => {
-      add({
-        kind: "glint",
-        x: x + rand(-spread, spread),
-        y: y + rand(-spread, spread),
-        vx: rand(-8, 8),
-        vy: rand(-22, -8),
-        rot: rand(0, Math.PI),
-        vr: rand(-0.6, 0.6),
-        size: rand(2.2, 4),
-        life: rand(1.4, 2.4),
-        colour: "#F3D9A4",
-        phase: rand(0, Math.PI * 2),
-      });
-    };
-
-    const bloomAt = (x: number, y: number) => {
-      add({ kind: "glow", x, y, vx: 0, vy: 0, rot: 0, vr: 0, size: 70, life: 1.6, colour: "", phase: 0 });
-      add({
-        kind: "bloom",
-        x,
-        y,
-        vx: 0,
-        vy: -6,
-        rot: rand(0, Math.PI),
-        vr: 0.35,
-        size: rand(15, 19),
-        life: 2.4,
-        colour: PETAL_COLOURS[(Math.random() * 3) | 0],
-        phase: 0,
-      });
-      for (let i = 0; i < 9; i++) addPetal(x, y, rand(34, 62), i * 0.04);
-      for (let i = 0; i < 6; i++) addGlint(x, y, 26);
-    };
-
-    // ---- drawing -------------------------------------------------------
-    const drawPetal = (size: number, colour: string, flutter: number) => {
-      ctx.scale(size / 13, (size / 13) * flutter);
+    // draw one petal with its base at the origin, pointing up
+    const drawPetal = (size: number, colour: string, squash = 1) => {
+      const s = size / 13;
+      ctx.scale(s, s * squash);
+      ctx.translate(-5, -13);
       ctx.fillStyle = colour;
-      ctx.fill(petal);
-      // soft highlight towards the tip, like light on a real petal
-      ctx.save();
-      ctx.translate(-0.6, -1.4);
-      ctx.scale(0.55, 0.6);
-      ctx.fillStyle = "rgba(255,255,255,0.38)";
-      ctx.fill(petal);
-      ctx.restore();
-      ctx.lineWidth = 0.35;
-      ctx.strokeStyle = "rgba(170,80,100,0.22)";
+      ctx.fill(shape);
+      ctx.lineWidth = 0.5;
+      ctx.strokeStyle = "rgba(185,106,74,.22)";
       ctx.stroke(vein);
     };
 
-    const drawBloom = (p: P, t: number) => {
-      const open = easeOutBack(Math.min(t / 0.45, 1)); // unfurl in the first ~1s
-      const n = 6;
-      for (let layer = 0; layer < 2; layer++) {
-        const r = p.size * (layer ? 0.42 : 0.62) * open;
-        const s = p.size * (layer ? 0.72 : 1) * open;
-        for (let i = 0; i < n; i++) {
-          ctx.save();
-          ctx.rotate((i * Math.PI * 2) / n + layer * (Math.PI / n));
-          ctx.translate(0, -r);
-          drawPetal(s, layer ? "#F7D3DA" : p.colour, 1);
-          ctx.restore();
-        }
-      }
-      ctx.fillStyle = "#EBCB8B";
-      ctx.beginPath();
-      ctx.arc(0, 0, p.size * 0.2 * open, 0, Math.PI * 2);
-      ctx.fill();
+    const looseP = (x: number, y: number, size: number, colour: string, rot: number, push = 0) => {
+      if (petals.length > 80) petals.shift();
+      petals.push({
+        x,
+        y,
+        vx: Math.sin(rot) * push,
+        vy: -Math.cos(rot) * push * 0.4,
+        rot,
+        vr: rand(-0.5, 0.5),
+        age: 0,
+        life: rand(5, 6.5),
+        size,
+        colour,
+        phase: rand(0, Math.PI * 2),
+      });
+      wake();
     };
 
-    const drawGlint = (p: P) => {
-      const tw = 0.55 + 0.45 * Math.sin(p.age * 9 + p.phase); // twinkle
-      const s = p.size * tw;
-      ctx.fillStyle = p.colour;
-      ctx.beginPath();
-      ctx.moveTo(0, -s * 2);
-      ctx.quadraticCurveTo(0, 0, s * 2, 0);
-      ctx.quadraticCurveTo(0, 0, 0, s * 2);
-      ctx.quadraticCurveTo(0, 0, -s * 2, 0);
-      ctx.quadraticCurveTo(0, 0, 0, -s * 2);
-      ctx.fill();
+    const bloom = (x: number, y: number) => {
+      if (flowers.length > 6) flowers.shift();
+      flowers.push({
+        x,
+        y,
+        age: 0,
+        size: rand(17, 21),
+        colour: COLOURS[(Math.random() * 5) | 0], // pinks / peach for the flower itself
+        spin: rand(0, Math.PI * 2),
+        released: 0,
+      });
+      wake();
     };
 
     const tick = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.05);
+      // rAF's timestamp can be slightly earlier than performance.now() on the first frame
+      const dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
       last = now;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      for (let i = parts.length - 1; i >= 0; i--) {
-        const p = parts[i];
-        p.age += dt;
-        const t = p.age / p.life;
-        if (t >= 1 || p.y > h + 40) {
-          parts.splice(i, 1);
+      // flowers: open, rest, then release petals one by one
+      for (let i = flowers.length - 1; i >= 0; i--) {
+        const f = flowers[i];
+        f.age += dt;
+        f.spin += 0.12 * dt; // barely turning
+        const open = easeOut(Math.min(f.age / OPEN, 1));
+
+        const due = Math.floor((f.age - OPEN - REST) / GAP) + 1;
+        while (f.released < N && f.released < due) {
+          const a = f.spin + (f.released * Math.PI * 2) / N;
+          const r = f.size * 0.25;
+          looseP(f.x + Math.sin(a) * r, f.y - Math.cos(a) * r, f.size, f.colour, a, 6);
+          f.released++;
+        }
+        if (f.released >= N) {
+          flowers.splice(i, 1);
           continue;
         }
 
-        let alpha = 1;
         ctx.save();
-
-        if (p.kind === "glow") {
-          const e = easeOutCubic(t);
-          const r = p.size * (0.35 + 0.65 * e);
-          alpha = 0.5 * (1 - e);
-          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
-          g.addColorStop(0, "rgba(255,236,232,0.95)");
-          g.addColorStop(0.45, "rgba(244,190,200,0.45)");
-          g.addColorStop(1, "rgba(244,190,200,0)");
-          ctx.globalAlpha = alpha;
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-          ctx.fill();
+        ctx.translate(f.x, f.y);
+        ctx.globalAlpha = 0.95 * Math.min(f.age / 0.3, 1);
+        for (let k = f.released; k < N; k++) {
+          ctx.save();
+          ctx.rotate(f.spin + (k * Math.PI * 2) / N);
+          ctx.scale(open, open);
+          drawPetal(f.size, f.colour);
           ctx.restore();
-          continue;
         }
-
-        if (p.kind === "petal") {
-          if (p.phase < -0.01) {
-            // staggered release: wait a moment before appearing
-            p.phase += dt * 10;
-            ctx.restore();
-            continue;
-          }
-          // slow, airy fall with a side-to-side sway, like a petal on a breeze
-          p.vx *= 1 - 0.9 * dt;
-          p.vy = Math.min(p.vy * (1 - 0.9 * dt) + 22 * dt, 34);
-          p.x += (p.vx + Math.sin(p.age * 1.7 + p.phase) * 16) * dt;
-          p.y += p.vy * dt;
-          p.rot += (p.vr + Math.sin(p.age * 1.3 + p.phase) * 0.6) * dt;
-          alpha = t < 0.08 ? t / 0.08 : t > 0.7 ? 1 - (t - 0.7) / 0.3 : 1;
-        } else if (p.kind === "bloom") {
-          p.y += p.vy * dt;
-          p.rot += p.vr * dt;
-          alpha = t < 0.6 ? 1 : 1 - (t - 0.6) / 0.4;
-        } else {
-          p.x += p.vx * dt;
-          p.y += p.vy * dt;
-          p.rot += p.vr * dt;
-          alpha = t < 0.15 ? t / 0.15 : 1 - Math.pow((t - 0.15) / 0.85, 1.5);
-        }
-
-        ctx.globalAlpha = Math.max(0, alpha);
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        if (p.kind === "petal") drawPetal(p.size, p.colour, 0.45 + 0.55 * Math.abs(Math.cos(p.age * 1.9 + p.phase)));
-        else if (p.kind === "bloom") drawBloom(p, t);
-        else drawGlint(p);
+        // soft golden centre
+        ctx.fillStyle = "#EBCB8B";
+        ctx.beginPath();
+        ctx.arc(0, 0, f.size * 0.16 * open, 0, Math.PI * 2);
+        ctx.fill();
         ctx.restore();
       }
 
-      raf = parts.length ? requestAnimationFrame(tick) : 0;
-      if (!raf) ctx.clearRect(0, 0, w, h);
+      // loose petals: slow, airy fall with a gentle sway
+      for (let i = petals.length - 1; i >= 0; i--) {
+        const p = petals[i];
+        p.age += dt;
+        const t = p.age / p.life;
+        if (t >= 1 || p.y > h + 30) {
+          petals.splice(i, 1);
+          continue;
+        }
+        p.vx *= 1 - 0.8 * dt;
+        p.vy = Math.min(p.vy + 9 * dt, 22); // very slow fall, max ~22px per second
+        const sway = Math.sin(p.age * 1.1 + p.phase);
+        p.x += (p.vx + sway * 10) * dt;
+        p.y += p.vy * dt;
+        p.rot += (p.vr + sway * 0.25) * dt;
+
+        ctx.save();
+        ctx.globalAlpha = 0.95 * (t > 0.6 ? 1 - (t - 0.6) / 0.4 : 1);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        drawPetal(p.size, p.colour, 0.7 + 0.3 * Math.abs(Math.cos(p.age * 1.2 + p.phase)));
+        ctx.restore();
+      }
+
+      ctx.globalAlpha = 1;
+      raf = flowers.length || petals.length ? requestAnimationFrame(tick) : 0;
     };
 
-    // ---- input ---------------------------------------------------------
+    // ---- input ----
     let lx = 0;
     let ly = 0;
     let down = false;
     let lastBloom = 0;
 
     const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
       down = true;
       lx = e.clientX;
       ly = e.clientY;
       const now = performance.now();
-      if (now - lastBloom < 180) return; // rapid taps: don't pile up
+      if (now - lastBloom < 350) return;
       lastBloom = now;
-      bloomAt(e.clientX, e.clientY);
+      bloom(lx, ly);
     };
-
     const onMove = (e: PointerEvent) => {
-      const dist = Math.hypot(e.clientX - lx, e.clientY - ly);
-      if (e.pointerType === "mouse" && !down) {
-        // desktop hover: just an occasional golden glint
-        if (dist > 70) {
-          lx = e.clientX;
-          ly = e.clientY;
-          addGlint(lx, ly, 4);
-        }
-        return;
-      }
       if (!down) return;
-      if (dist > 38) {
+      if (Math.hypot(e.clientX - lx, e.clientY - ly) > 60) {
         lx = e.clientX;
         ly = e.clientY;
-        addPetal(lx, ly, rand(14, 24));
-        if (Math.random() < 0.6) addGlint(lx, ly, 10);
+        looseP(lx, ly, rand(15, 19), COLOURS[(Math.random() * COLOURS.length) | 0], rand(-0.8, 0.8));
       }
     };
-
     const onUp = () => {
       down = false;
     };
 
-    window.addEventListener("pointerdown", onDown, { passive: true });
-    window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerup", onUp, { passive: true });
-    window.addEventListener("pointercancel", onUp, { passive: true });
+    const opts = { passive: true, capture: true } as const;
+    window.addEventListener("pointerdown", onDown, opts);
+    window.addEventListener("pointermove", onMove, opts);
+    window.addEventListener("pointerup", onUp, opts);
+    window.addEventListener("pointercancel", onUp, opts);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
-      window.removeEventListener("pointerdown", onDown);
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("pointercancel", onUp);
+      window.removeEventListener("pointerdown", onDown, opts);
+      window.removeEventListener("pointermove", onMove, opts);
+      window.removeEventListener("pointerup", onUp, opts);
+      window.removeEventListener("pointercancel", onUp, opts);
     };
   }, []);
 
