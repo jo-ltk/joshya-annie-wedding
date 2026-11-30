@@ -69,7 +69,7 @@ export function Countdown() {
           .from(q(".count-cell"), { autoAlpha: 0, y: 18, duration: 1.1, stagger: 0.12 }, 0.5)
           .from(q(".count-rule"), { scale: 0, duration: 1.4, ease: "expo.inOut", stagger: 0.1 }, 0.6);
         // a slow sway as it passes through the viewport adds depth without distracting from the numbers
-        gsap.fromTo(
+        if (window.matchMedia(MQ.fine).matches) gsap.fromTo(
           sway.current,
           { rotate: -1.5 },
           {

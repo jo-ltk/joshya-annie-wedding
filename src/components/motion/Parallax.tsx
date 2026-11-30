@@ -13,11 +13,9 @@ type Props = {
   scaleFrom?: number;
   /** optional horizontal drift in percent */
   xSpeed?: number;
-  /** reduce the travel on small screens to keep mobile calm */
-  mobileFactor?: number;
 };
 
-/** Scroll-scrubbed depth layer. Wrap an image or decoration to make it move at its own speed. */
+/** Scroll-scrubbed depth layer (mouse/trackpad only; static on touch for smooth iPhone scrolling). Wrap an image or decoration to make it move at its own speed. */
 export function Parallax({
   children,
   className,
@@ -25,7 +23,6 @@ export function Parallax({
   speed = 12,
   scaleFrom,
   xSpeed = 0,
-  mobileFactor = 0.5,
 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -34,8 +31,8 @@ export function Parallax({
       const el = ref.current;
       if (!el) return;
       const mm = gsap.matchMedia();
-      mm.add({ desktop: MQ.desktop, mobile: MQ.mobile }, (ctx) => {
-        const f = ctx.conditions?.desktop ? 1 : mobileFactor;
+      mm.add(MQ.fine, () => {
+        const f = 1;
         gsap.fromTo(
           el,
           { yPercent: -speed * f, xPercent: -xSpeed * f, scale: scaleFrom ?? 1 },

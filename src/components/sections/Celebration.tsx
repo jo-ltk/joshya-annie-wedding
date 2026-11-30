@@ -74,7 +74,7 @@ export function Celebration() {
       </div>
 
       <ClipReveal className="villa-divider" from="center" zoom={1}>
-        <Parallax speed={9} scaleFrom={1.18} mobileFactor={0.7}>
+        <Parallax speed={9} scaleFrom={1.18}>
           <Image src={villa} alt="Painted Mediterranean villa among cypress trees and hills" sizes="(max-width: 480px) 100vw, 480px" />
         </Parallax>
       </ClipReveal>

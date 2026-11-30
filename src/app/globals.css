@@ -61,8 +61,13 @@ html.lenis body {
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
+html {
+  background: #e9e2ce;
+  min-height: 100lvh;
+}
 body {
   background: #e9e2ce;
+  min-height: 100lvh;
   font-family: var(--serif);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
@@ -150,6 +155,8 @@ a {
 .cover {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100lvh; /* reach under the iPhone toolbars and notch */
   z-index: 150;
   background: #0b0d08;
   cursor: pointer;
@@ -292,20 +299,28 @@ video::-webkit-media-controls-overlay-play-button {
 .hero {
   position: relative;
   padding: 0;
-  min-height: 100svh;
+  min-height: 100vh;
+  min-height: 100lvh;
   display: flex;
   flex-direction: column;
 }
 .hero-media {
   position: relative;
   flex: 1;
-  min-height: 100svh;
+  min-height: 100vh;
+  min-height: 100lvh;
   overflow: hidden;
 }
 .hero-layers {
   position: absolute;
   inset: 0;
   will-change: transform;
+}
+/* touch devices: skip the second full-screen hero video (decoding two videos + seek-sync stutters on iPhone) */
+@media (hover: none) and (pointer: coarse) {
+  .hero-layers-fg {
+    display: none;
+  }
 }
 .hero-layers-fg {
   z-index: 3;

@@ -26,7 +26,7 @@ export function LittleNote() {
           ease: "expo.out",
           scrollTrigger: { trigger: wrap.current, start: "top 82%", once: true },
         });
-        gsap.fromTo(
+        if (window.matchMedia(MQ.fine).matches) gsap.fromTo(
           q(".frame-turn"),
           { rotate: -6 },
           {

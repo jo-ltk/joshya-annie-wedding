@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     images: [{ url: "/assets/og-image.jpg", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image" },
+  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Joshya & Annie" },
   icons: {
     icon: "/icon.svg",
     apple: "/assets/og-image.jpg",

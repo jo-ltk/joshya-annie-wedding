@@ -39,11 +39,16 @@ export function Hero() {
           .from(q(".scroll-btn"), { autoAlpha: 0, scale: 0.4, y: -10, duration: 1.2, ease: "back.out(2.2)" }, 2.3);
         entrance.current = tl;
 
-        // Scroll away: painted layers sink slowly, the couple lags behind them, the copy lifts and fades.
-        const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true } as const;
-        gsap.to(q(".hero-layers"), { yPercent: 22, ease: "none", scrollTrigger: st });
-        gsap.to(q(".hero-couple-wrap"), { yPercent: 70, ease: "none", scrollTrigger: st });
-        gsap.to(q(".hero-text"), { yPercent: 30, autoAlpha: 0, ease: "none", scrollTrigger: { ...st, end: "60% top" } });
+        // Scroll away (mouse/trackpad only): scrubbed transforms run on the main thread while iOS scrolls
+        // on the compositor, so on touch they lag and glitch. Touch keeps pure native scrolling.
+        if (window.matchMedia(MQ.fine).matches) {
+          // painted layers sink slowly, the couple lags behind them, the copy lifts and fades.
+          const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true } as const;
+          gsap.to(q(".hero-layers"), { yPercent: 22, ease: "none", scrollTrigger: st });
+          gsap.to(q(".hero-couple-wrap"), { yPercent: 70, ease: "none", scrollTrigger: st });
+          gsap.to(q(".hero-text"), { yPercent: 30, autoAlpha: 0, ease: "none", scrollTrigger: { ...st, end: "60% top" } });
+
+        }
 
         return () => {
           entrance.current = null;

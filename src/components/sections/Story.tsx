@@ -37,7 +37,7 @@ export function Story() {
   return (
     <section id="story" className="story" aria-labelledby="story-title">
       <div className="clouds-band" aria-hidden="true">
-        <Parallax speed={18} xSpeed={4} mobileFactor={0.6}>
+        <Parallax speed={18} xSpeed={4}>
           <Image className="clouds" src={clouds} alt="" sizes="(max-width: 480px) 110vw, 530px" />
         </Parallax>
       </div>
