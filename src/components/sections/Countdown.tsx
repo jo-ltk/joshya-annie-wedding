@@ -62,7 +62,7 @@ export function Countdown() {
       mm.add(MQ.motion, () => {
         const q = gsap.utils.selector(frame);
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: frame.current, start: "top 82%", once: true },
+          scrollTrigger: { trigger: frame.current, start: "top 82%", toggleActions: "play none none none" },
           defaults: { ease: "expo.out" },
         });
         tl.from(frame.current, { autoAlpha: 0, scale: 0.82, rotate: -4, y: 40, duration: 1.8 })

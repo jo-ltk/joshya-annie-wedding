@@ -25,7 +25,7 @@ export function DressCode() {
           duration: 1.8,
           ease: "expo.out",
           stagger: { each: 0.06, from: "center" },
-          scrollTrigger: { trigger: word.current, start: "top 88%", once: true },
+          scrollTrigger: { trigger: word.current, start: "top 88%", toggleActions: "play none none none" },
         });
       });
       return () => mm.revert();

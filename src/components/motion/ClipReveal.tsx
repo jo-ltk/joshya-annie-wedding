@@ -45,7 +45,7 @@ export function ClipReveal({
       mm.add(MQ.motion, () => {
         const tl = gsap.timeline({
           delay,
-          scrollTrigger: { trigger: el, start, once: true },
+          scrollTrigger: { trigger: el, start, toggleActions: "play none none none" },
           defaults: { duration, ease: "expo.inOut" },
         });
         tl.fromTo(

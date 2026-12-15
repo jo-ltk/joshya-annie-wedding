@@ -56,7 +56,7 @@ export function SplitReveal({
               delay,
               ease: "expo.out",
               stagger: stagger ?? (split === "chars" ? 0.035 : split === "words" ? 0.05 : 0.11),
-              scrollTrigger: { trigger: el, start, once: true },
+              scrollTrigger: { trigger: el, start, toggleActions: "play none none none" },
             });
           },
         });

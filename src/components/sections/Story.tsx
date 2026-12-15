@@ -25,7 +25,7 @@ export function Story() {
             clipPath: "inset(-20px -30px -20px -30px)",
             duration: 2.8,
             ease: "power2.inOut",
-            scrollTrigger: { trigger: sign.current, start: "top 90%", once: true },
+            scrollTrigger: { trigger: sign.current, start: "top 90%", toggleActions: "play none none none" },
           },
         );
       });

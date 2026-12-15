@@ -22,7 +22,7 @@ export function TheDay() {
 
         // date strip: neighbouring days fan out from the heart
         const strip = gsap.timeline({
-          scrollTrigger: { trigger: q(".date-strip")[0], start: "top 88%", once: true },
+          scrollTrigger: { trigger: q(".date-strip")[0], start: "top 88%", toggleActions: "play none none none" },
           defaults: { ease: "expo.out" },
         });
         strip
@@ -41,7 +41,7 @@ export function TheDay() {
         q(".t-item").forEach((item) => {
           const right = item.classList.contains("right");
           const tl = gsap.timeline({
-            scrollTrigger: { trigger: item, start: "top 84%", once: true },
+            scrollTrigger: { trigger: item, start: "top 84%", toggleActions: "play none none none" },
             defaults: { ease: "expo.out" },
           });
           tl.from(item.querySelector(".heart-m"), { scale: 0, duration: 1, ease: "back.out(3)" })

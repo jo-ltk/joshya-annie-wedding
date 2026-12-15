@@ -21,7 +21,7 @@ export function Celebration() {
       mm.add(MQ.motion, () => {
         const q = gsap.utils.selector(card);
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: card.current, start: "top 85%", once: true },
+          scrollTrigger: { trigger: card.current, start: "top 85%", toggleActions: "play none none none" },
           defaults: { ease: "expo.out" },
         });
         tl.from(card.current, { y: 80, rotateX: 14, autoAlpha: 0, transformPerspective: 1100, duration: 1.8 })

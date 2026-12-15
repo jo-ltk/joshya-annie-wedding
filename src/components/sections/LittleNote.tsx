@@ -24,7 +24,7 @@ export function LittleNote() {
           autoAlpha: 0,
           duration: 2.4,
           ease: "expo.out",
-          scrollTrigger: { trigger: wrap.current, start: "top 82%", once: true },
+          scrollTrigger: { trigger: wrap.current, start: "top 82%", toggleActions: "play none none none" },
         });
         if (window.matchMedia(MQ.fine).matches) gsap.fromTo(
           q(".frame-turn"),

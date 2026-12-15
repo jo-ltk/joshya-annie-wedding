@@ -33,7 +33,7 @@ export function FadeUp({ children, className, style, y = 30, delay = 0, stagger,
           delay,
           stagger,
           ease: "expo.out",
-          scrollTrigger: { trigger: el, start, once: true },
+          scrollTrigger: { trigger: el, start, toggleActions: "play none none none" },
         });
       });
       return () => mm.revert();

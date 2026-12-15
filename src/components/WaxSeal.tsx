@@ -25,7 +25,7 @@ export function WaxSeal() {
       mm.add(MQ.motion, () => {
         const q = gsap.utils.selector(ref);
         gsap
-          .timeline({ scrollTrigger: { trigger: ref.current, start: "top 92%", once: true } })
+          .timeline({ scrollTrigger: { trigger: ref.current, start: "top 92%", toggleActions: "play none none none" } })
           .from(q(".seal-body"), { autoAlpha: 0, scale: 2.1, rotate: -28, y: -26, duration: 0.6, ease: "power4.in" })
           .to(q(".seal-body"), { scaleX: 1.07, scaleY: 0.94, duration: 0.09, ease: "power1.out" })
           .to(q(".seal-body"), { scaleX: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.45)" })
