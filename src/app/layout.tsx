@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Antic_Didone, Cormorant_Garamond, Pinyon_Script } from "next/font/google";
+import { Antic_Didone, Cormorant_Garamond, Pinyon_Script, Prata } from "next/font/google";
 import { SITE_URL } from "@/lib/wedding";
 import "./globals.css";
 
@@ -11,6 +11,8 @@ const serif = Cormorant_Garamond({
   variable: "--font-serif",
   display: "swap",
 });
+/** The couple's names — clear "y" (Antic Didone's looked like a "V") and a J with a full top bar. */
+const names = Prata({ weight: "400", subsets: ["latin"], variable: "--font-names", display: "swap" });
 const script = Pinyon_Script({ weight: "400", subsets: ["latin"], variable: "--font-script", display: "swap" });
 
 const title = "Joshya & Annie — Wedding Invitation";
@@ -47,7 +49,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${serif.variable} ${script.variable} is-locked`}>
+    <html lang="en" className={`${display.variable} ${serif.variable} ${script.variable} ${names.variable} is-locked`}>
       <body>{children}</body>
     </html>
   );
