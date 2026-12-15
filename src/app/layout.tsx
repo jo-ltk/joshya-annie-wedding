@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Antic_Didone, Cormorant_Garamond, Pinyon_Script, Prata } from "next/font/google";
+import { Antic_Didone, Cormorant_Garamond, Pinyon_Script } from "next/font/google";
+import localFont from "next/font/local";
 import { SITE_URL } from "@/lib/wedding";
 import "./globals.css";
 
@@ -11,8 +12,8 @@ const serif = Cormorant_Garamond({
   variable: "--font-serif",
   display: "swap",
 });
-/** The couple's names — clear "y" (Antic Didone's looked like a "V") and a J with a full top bar. */
-const names = Prata({ weight: "400", subsets: ["latin"], variable: "--font-names", display: "swap" });
+/** The couple's names — Cattalague script (1001Fonts, free for personal use). */
+const names = localFont({ src: "./fonts/Cattalague.ttf", variable: "--font-names", display: "swap" });
 const script = Pinyon_Script({ weight: "400", subsets: ["latin"], variable: "--font-script", display: "swap" });
 
 const title = "Joshya & Annie — Wedding Invitation";
@@ -50,7 +51,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${display.variable} ${serif.variable} ${script.variable} ${names.variable} is-locked`}>
-      <body>{children}</body>
+      <body>
+        {/* Cattalague has a single weight: this filter shaves its strokes for slimmer section headings. */}
+        <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+          <filter id="slim-script">
+            <feMorphology operator="erode" radius="0.35" />
+          </filter>
+        </svg>
+        {children}
+      </body>
     </html>
   );
 }

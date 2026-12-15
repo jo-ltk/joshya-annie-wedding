@@ -27,13 +27,13 @@ export function SectionHeading({ eyebrow, title, titleId, subtitle, ornament = d
       mm.add(MQ.motion, () => {
         const q = gsap.utils.selector(el);
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: el, start: "top 86%", once: true },
+          scrollTrigger: { trigger: el, start: "top 86%", toggleActions: "play none none none" },
           defaults: { ease: "expo.out" },
         });
         const eb = q(".eyebrow");
         if (eb.length) tl.from(eb, { opacity: 0, letterSpacing: "0.9em", duration: 1.6 }, 0);
 
-        const split = SplitText.create(q(".h-display"), { type: "words,chars", mask: "words" });
+        const split = SplitText.create(q(".h-display"), { type: "words,chars", mask: "words", wordsClass: "nm-word" });
         tl.from(split.chars, { yPercent: 115, rotate: 8, duration: 1.2, stagger: 0.04 }, 0.1);
 
         const orn = q(".divider-img");

@@ -32,10 +32,12 @@ export function Finale() {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
         const q = gsap.utils.selector(card);
-        const names = SplitText.create(q(".names .nm"), { type: "words,chars", mask: "words" });
+        const names = SplitText.create(q(".names .nm"), { type: "words,chars", mask: "words", wordsClass: "nm-word" });
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: card.current, start: "top 80%", once: true },
+          scrollTrigger: { trigger: card.current, start: "top 80%", toggleActions: "play none none none" },
           defaults: { ease: "expo.out" },
+          // drop the clipping word masks once the names are in, so the script's tails are never cut
+          onComplete: () => names.revert(),
         });
         tl.from(card.current, { autoAlpha: 0, y: 70, scale: 0.92, duration: 1.8 })
           .from(q(".eyebrow"), { autoAlpha: 0, letterSpacing: "0.9em", duration: 1.6 }, 0.3)

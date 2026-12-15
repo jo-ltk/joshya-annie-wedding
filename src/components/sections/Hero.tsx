@@ -23,7 +23,7 @@ export function Hero() {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
         const q = gsap.utils.selector(root);
-        const names = SplitText.create(q(".hero-names .nm"), { type: "words,chars", mask: "words" });
+        const names = SplitText.create(q(".hero-names .nm"), { type: "words,chars", mask: "words", wordsClass: "nm-word" });
 
         const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
         tl.fromTo(q(".hero-layers"), { scale: 1.14 }, { scale: 1, duration: 3.2, ease: "power3.out" }, 0)
