@@ -1909,3 +1909,30 @@ video::-webkit-media-controls-overlay-play-button {
   z-index: 200;
   pointer-events: none;
 }
+
+.welcome-parents {
+  margin: 22px 0 0;
+  text-align: center;
+  font-family: var(--serif);
+  color: var(--olive-dark);
+  line-height: 1.5;
+}
+.welcome-parents > span {
+  display: block;
+}
+.welcome-parents-name {
+  font-family: var(--names);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+.welcome-parents-rel {
+  font-style: italic;
+  font-size: 15px;
+  color: var(--gold);
+}
+.welcome-parents-names {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}

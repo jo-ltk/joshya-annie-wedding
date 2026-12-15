@@ -11,6 +11,11 @@ export const couple = {
   signature: "Joshya and Annie",
 } as const;
 
+export const parents = {
+  joshya: { relation: "Son of", names: "KK Thomas & Soja" },
+  annie: { relation: "Daughter of", names: "Ajikumar & Beena" },
+} as const;
+
 /** 20 January 2027, 11:00 AM IST */
 export const WEDDING_ISO = "2027-01-20T11:00:00+05:30";
 
