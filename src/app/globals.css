@@ -359,7 +359,8 @@ video::-webkit-media-controls-overlay-play-button {
   z-index: 4;
   left: 0;
   right: 0;
-  top: 20.5%;
+  /* on tall screens the painting grows but the text block does not: use the spare room so the couple has clear paper above */
+  top: calc(20.5% + max(0px, (34% - 350px) * 0.8));
   height: 19.5%;
   display: flex;
   justify-content: center;
@@ -385,7 +386,8 @@ video::-webkit-media-controls-overlay-play-button {
   position: absolute;
   z-index: 5;
   left: 50%;
-  top: 40%;
+  /* tall screens leave empty paper above the castle: move the block down into it (phones get 0 extra) */
+  top: calc(40% + max(0px, (34% - 350px) * 0.95));
   translate: -50% 0;
   width: 58%;
   max-width: 270px;
