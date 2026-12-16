@@ -126,13 +126,9 @@ export function EnvelopeCover() {
           <source src="/assets/envelope.mp4" type="video/mp4" />
         </video>
         <div className="cover-hint" aria-hidden="true">
-          <span className="cover-hint-btn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path d="m3 7 9 6 9-6" />
-            </svg>
-            Open Invitation
-          </span>        </div>
+          <span className="cover-hint-ring" />
+          <span className="cover-hint-text">Tap to open</span>
+        </div>
       </div>
     </div>
   );
