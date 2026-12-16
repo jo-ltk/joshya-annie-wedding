@@ -28,8 +28,8 @@ export function EnvelopeCover() {
         return;
       }
       const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-      tl.fromTo(q(".cover-poster"), { scale: 1.14 }, { scale: 1, duration: 2.6 })
-        .from(q(".cover-hint"), { opacity: 0, y: 16, duration: 1.2 }, "-=1.4")
+      tl.fromTo(q(".cover-poster"), { scale: 1.14 }, { scale: 1, duration: 1.2 })
+        .from(q(".cover-hint"), { opacity: 0, y: 16, duration: 0.6 }, "-=0.8")
         .add(() => setPhase((p) => (p === "intro" ? "ready" : p)), "<");
       introTl.current = tl;
     },
@@ -45,7 +45,7 @@ export function EnvelopeCover() {
       video.current?.pause();
     };
     if (reduced.current) return done();
-    gsap.to(root.current, { autoAlpha: 0, scale: 1.06, duration: 1.5, ease: "power2.inOut", onComplete: done });
+    gsap.to(root.current, { autoAlpha: 0, scale: 1.06, duration: 0.7, ease: "power2.inOut", onComplete: done });
   }, [reveal]);
 
   const open = useCallback(() => {
@@ -71,16 +71,24 @@ export function EnvelopeCover() {
     try {
       v.currentTime = 0;
     } catch {}
+    v.playbackRate = 2; // play the envelope opening at double speed
     v.play().catch(() => enter());
-    window.setTimeout(enter, 9500); // safety net if the video stalls
+    window.setTimeout(enter, 5000); // safety net if the video stalls
   }, [audioRef, enter]);
+
+  // open by itself if the guest doesn't tap within a few seconds
+  useEffect(() => {
+    if (phase !== "ready") return;
+    const t = window.setTimeout(open, 4000);
+    return () => window.clearTimeout(t);
+  }, [phase, open]);
 
   // dissolve slightly before the envelope video ends so the hero is already moving underneath
   useEffect(() => {
     const v = video.current;
     if (!v) return;
     const onTime = () => {
-      if (v.duration > 0 && v.currentTime >= v.duration - 1.2) enter();
+      if (v.duration > 0 && v.currentTime >= v.duration - 1.6) enter();
     };
     const onError = () => opening.current && enter();
     v.addEventListener("timeupdate", onTime);
@@ -118,9 +126,13 @@ export function EnvelopeCover() {
           <source src="/assets/envelope.mp4" type="video/mp4" />
         </video>
         <div className="cover-hint" aria-hidden="true">
-          <span className="cover-hint-ring" />
-          <span className="cover-hint-text">Tap to open</span>
-        </div>
+          <span className="cover-hint-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            Open Invitation
+          </span>        </div>
       </div>
     </div>
   );

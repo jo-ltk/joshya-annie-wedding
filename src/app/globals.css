@@ -117,11 +117,10 @@ a {
   margin: 0;
 }
 .h-display {
-  font-family: var(--names);
+  font-family: var(--display);
   font-weight: 400;
-  font-size: 24px;
-  line-height: 1.1;
-  filter: url(#slim-script);
+  font-size: 38px;
+  line-height: 1.15;
   text-align: center;
   color: var(--olive);
   margin: 0;
@@ -226,36 +225,43 @@ video::-webkit-media-controls-overlay-play-button {
   gap: 12px;
   pointer-events: none;
 }
-.cover-hint-ring {
+.cover-hint-btn {
   position: relative;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 253, 242, 0.85);
-  background: rgba(255, 253, 242, 0.14);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 30px;
+  border-radius: 999px;
+  background: #fffdf2;
+  color: #3a3a22;
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  animation: cover-pulse 1.8s ease-in-out infinite;
 }
-.cover-hint-ring::before,
-.cover-hint-ring::after {
+.cover-hint-btn::before,
+.cover-hint-btn::after {
   content: "";
   position: absolute;
-  inset: -1px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 253, 242, 0.7);
+  inset: -2px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 253, 242, 0.8);
   animation: ring 2.6s ease-out infinite;
 }
-.cover-hint-ring::after {
+.cover-hint-btn::after {
   animation-delay: 1.3s;
 }
-.cover-hint-text {
-  font-family: var(--display);
-  font-size: 11px;
-  letter-spacing: 0.42em;
-  text-indent: 0.42em;
-  text-transform: uppercase;
-  color: #fffdf2;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+@keyframes cover-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
 }
 .cover.playing .cover-hint {
   display: none;
@@ -380,7 +386,7 @@ video::-webkit-media-controls-overlay-play-button {
   position: absolute;
   z-index: 5;
   left: 50%;
-  top: 42%;
+  top: 40%;
   translate: -50% 0;
   width: 58%;
   max-width: 270px;
@@ -424,11 +430,11 @@ video::-webkit-media-controls-overlay-play-button {
   text-shadow: none;
 }
 .hero-invite {
-  letter-spacing: 0.14em;
-  font-size: 11px;
+  letter-spacing: 0.08em;
+  font-size: 13px;
   line-height: 1.55;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--olive-dark);
   margin: 12px 0 0;
   font-family: var(--display);
 }
@@ -438,7 +444,7 @@ video::-webkit-media-controls-overlay-play-button {
   justify-content: center;
   gap: 8px;
   width: 74%;
-  margin: 18px auto 0;
+  margin: 12px auto 0;
 }
 .hero-orn .ln {
   height: 1px;
@@ -473,7 +479,7 @@ video::-webkit-media-controls-overlay-play-button {
 .hd-wrap {
   position: relative;
   width: fit-content;
-  margin: 15px auto 0;
+  margin: 10px auto 0;
 }
 .hd-sprig-wrap {
   position: absolute;
@@ -512,9 +518,12 @@ video::-webkit-media-controls-overlay-play-button {
 .hd-day,
 .hd-year {
   font-family: var(--display);
-  font-size: 11px;
+  font-size: 13px;
+  font-weight: 700;
   text-transform: uppercase;
-  color: var(--olive);
+  color: var(--olive-dark);
+  /* cream glow keeps the date readable where it meets the painting */
+  text-shadow: 0 0 6px #f6f0e1, 0 0 3px #f6f0e1, 0 0 1px #f6f0e1;
 }
 .hd-month {
   letter-spacing: 0.3em;
@@ -523,21 +532,21 @@ video::-webkit-media-controls-overlay-play-button {
 .hd-num {
   font-family: var(--display);
   font-style: italic;
-  font-size: 32px;
+  font-size: 34px;
   line-height: 1;
   color: var(--olive);
   display: block;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 .hd-day {
   letter-spacing: 0.26em;
   text-indent: 0.26em;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 .hd-year {
   letter-spacing: 0.28em;
   text-indent: 0.28em;
-  color: var(--muted);
+  color: var(--olive-dark);
   margin-top: 3px;
 }
 @media (max-height: 740px) {
@@ -552,7 +561,7 @@ video::-webkit-media-controls-overlay-play-button {
     font-size: 23px;
   }
   .hd-num {
-    font-size: 28px;
+    font-size: 34px;
   }
   .hero-orn {
     margin-top: 12px;
@@ -569,7 +578,7 @@ video::-webkit-media-controls-overlay-play-button {
     font-size: 22px;
   }
   .hero-invite {
-    letter-spacing: 0.1em;
+    letter-spacing: 0.04em;
   }
 }
 .scroll-btn {
@@ -1911,8 +1920,8 @@ video::-webkit-media-controls-overlay-play-button {
     transition-duration: 0.01ms !important;
   }
   .petals,
-  .cover-hint-ring::before,
-  .cover-hint-ring::after {
+  .cover-hint-btn::before,
+  .cover-hint-btn::after {
     display: none;
   }
 }

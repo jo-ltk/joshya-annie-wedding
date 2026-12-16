@@ -135,10 +135,11 @@ export function Hero() {
             <span className="hd-sprig-wrap r" aria-hidden="true">
               <Image className="hd-sprig" src={ramita} alt="" sizes="26px" />
             </span>
-            <div className="hd-line hd-month">{date.month}</div>
+            <div className="hd-line hd-month">
+              {date.month} {date.year}
+            </div>
             <span className="hd-line hd-num">{date.day}</span>
             <div className="hd-line hd-day">{date.weekday}</div>
-            <div className="hd-line hd-year">{date.year}</div>
           </div>
         </div>
       </div>
