@@ -23,7 +23,7 @@
   --serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
   --display: var(--font-display), "Antic Didone", Georgia, serif;
   --script: var(--font-script), "Pinyon Script", "Snell Roundhand", cursive;
-  --names: var(--font-names), "Cattalague", cursive;
+  --names: var(--font-names), "Great Vibes", "Pinyon Script", cursive;
   --col: 480px;
   /* fine paper grain — gives the cream pages a printed-stationery feel */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .29 0 0 0 0 .17 .16 0 0 0 -.03'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -395,8 +395,8 @@ video::-webkit-media-controls-overlay-play-button {
 .hero-names {
   font-family: var(--names);
   font-weight: 400;
-  font-size: clamp(22px, 5.8vw, 26px);
-  line-height: 1.04;
+  font-size: clamp(40px, 11vw, 48px);
+  line-height: 1.1;
   letter-spacing: 0;
   color: var(--olive-dark);
   margin: 0;
@@ -408,11 +408,11 @@ video::-webkit-media-controls-overlay-play-button {
 /* room for the script's tall J and the y's tail, so nothing is cut */
 .hero-names > .nm,
 .finale-card .names > .nm {
-  padding: 0.2em 0.3em 0.35em;
+  padding: 0.1em 0.25em 0.15em;
 }
 /* the "With love" & is script too, so give it more room under the y's tail */
 .finale-card .names > .nm:first-child {
-  padding-bottom: 0.6em;
+  padding-bottom: 0.3em;
 }
 /* the entrance animation's word masks clip to their box: grow them without moving the layout */
 .nm-word-mask {
@@ -557,7 +557,7 @@ video::-webkit-media-controls-overlay-play-button {
     height: 17.5%;
   }
   .hero-names {
-    font-size: 23px;
+    font-size: 42px;
   }
   .hd-num {
     font-size: 34px;
@@ -579,7 +579,7 @@ video::-webkit-media-controls-overlay-play-button {
     padding-top: 0;
   }
   .hero-names {
-    font-size: 21px;
+    font-size: 38px;
   }
   .hero-invite {
     font-size: 12px;
@@ -600,7 +600,7 @@ video::-webkit-media-controls-overlay-play-button {
     width: 62%;
   }
   .hero-names {
-    font-size: 22px;
+    font-size: 40px;
   }
   .hero-invite {
     letter-spacing: 0.04em;
@@ -1264,7 +1264,7 @@ video::-webkit-media-controls-overlay-play-button {
 .finale-card .names {
   font-family: var(--names);
   font-weight: 400;
-  font-size: 25px;
+  font-size: 46px;
   line-height: 1.15;
   letter-spacing: 0;
   color: var(--olive-dark);
@@ -1813,7 +1813,7 @@ video::-webkit-media-controls-overlay-play-button {
   .stage-mark .mark-names {
     font-family: var(--names);
     font-weight: 400;
-    font-size: 16px;
+    font-size: 28px;
     line-height: 1.6;
     letter-spacing: 0;
   }
@@ -2002,9 +2002,9 @@ video::-webkit-media-controls-overlay-play-button {
 }
 .welcome-parents-name {
   font-family: var(--names);
-  font-size: 19px;
+  font-size: 34px;
   font-weight: 400;
-  padding: 0.2em 0 0.3em;
+  padding: 0.1em 0 0.15em;
   letter-spacing: 0;
 }
 .welcome-parents-rel {
