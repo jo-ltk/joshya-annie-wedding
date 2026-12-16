@@ -18,7 +18,7 @@ const script = Pinyon_Script({ weight: "400", subsets: ["latin"], variable: "--f
 
 const title = "Joshya & Annie — Wedding Invitation";
 const description =
-  "You are invited to the wedding of Joshya & Annie — Wednesday, 20 January 2027, 11:00 AM at Eden Convention Centre, Valakom, Muvattupuzha, Kerala.";
+  "You are invited to the wedding of Joshya & Annie — Wednesday, 20 January 2027, 11:30 AM at Eden Convention Centre, Valakom, Muvattupuzha, Kerala.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     title,
-    description: "Wednesday, 20 January 2027 · 11:00 AM · Eden Convention Centre, Valakom, Muvattupuzha",
+    description: "Wednesday, 20 January 2027 · 11:30 AM · Eden Convention Centre, Valakom, Muvattupuzha",
     images: [{ url: "/assets/og-image.jpg", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image" },

@@ -16,8 +16,8 @@ export const parents = {
   annie: { relation: "Daughter of", names: "Ajikumar & Beena" },
 } as const;
 
-/** 20 January 2027, 11:00 AM IST */
-export const WEDDING_ISO = "2027-01-20T11:00:00+05:30";
+/** 20 January 2027, 11:30 AM IST */
+export const WEDDING_ISO = "2027-01-20T11:30:00+05:30";
 
 export const date = {
   month: "January",
@@ -26,7 +26,7 @@ export const date = {
   year: "2027",
   long: "20 January 2027",
   full: "Wednesday, 20 January 2027",
-  time: "11:00 AM",
+  time: "11:30 AM",
 } as const;
 
 export const venue = {
@@ -50,7 +50,7 @@ export type ProgrammeItem = { time: string; name: string; icon: "arch" | "dinner
 
 /** Programme — add or edit items here (12-hour times). */
 export const programme: ProgrammeItem[] = [
-  { time: "11:00 AM", name: "Wedding Ceremony", icon: "arch" },
+  { time: "11:30 AM", name: "Wedding Ceremony", icon: "arch" },
   { time: "After the ceremony", name: "Wedding Lunch", icon: "dinner" },
 ];
 
@@ -88,7 +88,7 @@ export const stay = {
 };
 
 export const googleCalendarUrl =
-  "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding%20of%20Joshya%20%26%20Annie&dates=20270120T053000Z%2F20270120T093000Z&details=Wedding%20ceremony%20at%2011%3A00%20AM%2C%20followed%20by%20lunch.%20Map%3A%20https%3A%2F%2Fmaps.app.goo.gl%2F7zWmtHq7pBd4NkHW9&location=Eden%20Convention%20Centre%2C%20Valakom%2C%20Muvattupuzha%2C%20Kerala";
+  "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding%20of%20Joshya%20%26%20Annie&dates=20270120T060000Z%2F20270120T100000Z&details=Wedding%20ceremony%20at%2011%3A30%20AM%2C%20followed%20by%20lunch.%20Map%3A%20https%3A%2F%2Fmaps.app.goo.gl%2F7zWmtHq7pBd4NkHW9&location=Eden%20Convention%20Centre%2C%20Valakom%2C%20Muvattupuzha%2C%20Kerala";
 
 export function buildIcs(): string {
   return [
@@ -99,11 +99,11 @@ export function buildIcs(): string {
     "BEGIN:VEVENT",
     "UID:joshya-annie-20270120@wedding",
     "DTSTAMP:20261124T000000Z",
-    "DTSTART:20270120T053000Z",
-    "DTEND:20270120T093000Z",
+    "DTSTART:20270120T060000Z",
+    "DTEND:20270120T100000Z",
     "SUMMARY:Wedding of Joshya & Annie",
     "LOCATION:Eden Convention Centre\\, Valakom\\, Muvattupuzha\\, Kerala",
-    `DESCRIPTION:Wedding ceremony at 11:00 AM\\, followed by lunch. Map: ${venue.mapsUrl}`,
+    `DESCRIPTION:Wedding ceremony at 11:30 AM\\, followed by lunch. Map: ${venue.mapsUrl}`,
     "BEGIN:VALARM",
     "TRIGGER:-P1D",
     "ACTION:DISPLAY",
