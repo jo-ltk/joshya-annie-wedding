@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import coupleImg from "@/assets/couple.webp";
 import heroStill from "@/assets/hero-still.jpg";
 import ramita from "@/assets/ramita.webp";
-import { gsap, MQ, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, MQ, useGSAP } from "@/lib/gsap";
 import { couple, date } from "@/lib/wedding";
 import { DecoVideo } from "../DecoVideo";
 import { useInvite } from "../InviteProvider";
@@ -23,13 +23,12 @@ export function Hero() {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
         const q = gsap.utils.selector(root);
-        const names = SplitText.create(q(".hero-names .nm"), { type: "words,chars", mask: "words", wordsClass: "nm-word" });
 
         const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
         tl.fromTo(q(".hero-layers"), { scale: 1.14 }, { scale: 1, duration: 3.2, ease: "power3.out" }, 0)
           .from(q(".hero-couple-wrap"), { autoAlpha: 0, y: 40, scale: 0.9, duration: 2.2 }, 0.25)
-          .from(names.chars, { yPercent: 120, rotate: 10, duration: 1.4, stagger: 0.035 }, 0.6)
-          .from(q(".hero-names .amp"), { autoAlpha: 0, scale: 0.3, rotate: -40, duration: 1.6, ease: "back.out(2)" }, 0.95)
+          .from(q(".hero-names .nm"), { autoAlpha: 0, y: 14, duration: 1.4 }, 0.6)
+          .from(q(".hero-names .amp"), { autoAlpha: 0, duration: 1.2 }, 0.9)
           .from(q(".hero-invite"), { autoAlpha: 0, y: 12, filter: "blur(8px)", duration: 1.4 }, 1.25)
           .from(q(".hero-orn .ln"), { scaleX: 0, duration: 1.6, ease: "expo.inOut" }, 1.4)
           .from(q(".hero-orn i"), { scale: 0, rotate: 180, duration: 1.2, ease: "back.out(3)" }, 1.7)
