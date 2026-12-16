@@ -218,6 +218,9 @@ video::-webkit-media-controls-overlay-play-button {
   z-index: 2;
   left: 50%;
   bottom: calc(9% + env(safe-area-inset-bottom, 0px));
+  /* the cover is 100lvh, so its bottom edge sits under the mobile browser toolbar:
+     lift the button by that hidden strip so it stays in the visible (svh) area */
+  bottom: calc(100lvh - 100svh + 9svh + env(safe-area-inset-bottom, 0px));
   translate: -50% 0;
   display: flex;
   flex-direction: column;
