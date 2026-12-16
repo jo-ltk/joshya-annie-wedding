@@ -153,8 +153,10 @@ export function Hero() {
           scrollTo("#countdown");
         }}
       >
+        <span>Scroll</span>
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m5 9 7 7 7-7" />
+          <path d="m6 7 6 6 6-6" />
+          <path d="m6 13 6 6 6-6" />
         </svg>
       </a>
     </header>
