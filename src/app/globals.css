@@ -343,6 +343,10 @@ video::-webkit-media-controls-overlay-play-button {
   object-fit: cover;
   /* on short screens keep the castle (bottom of the painting) in frame */
   object-position: center 70%;
+  /* grow the painting from its bottom edge: lifts the blossom branch and paper top clear of the couple,
+     while the castle stays put */
+  transform: scale(1.12);
+  transform-origin: 50% 100%;
 }
 .hero-media video {
   z-index: 1;
@@ -354,7 +358,7 @@ video::-webkit-media-controls-overlay-play-button {
 }
 /* foreground copy clipped to the blossom branch so leaves pass in front of the couple */
 .hero-media video.hero-fg {
-  clip-path: polygon(0 0, 62% 0, 53% 17%, 44% 29%, 36% 41%, 24% 48%, 0 50%);
+  clip-path: polygon(0 0, 62% 0, 53% 11%, 44% 21%, 36% 31%, 24% 37%, 0 39%);
 }
 .hero-couple-wrap {
   position: absolute;
@@ -400,7 +404,7 @@ video::-webkit-media-controls-overlay-play-button {
   font-family: var(--names);
   font-weight: 400;
   font-size: var(--h-size);
-  line-height: 1.2;
+  line-height: 1;
   letter-spacing: 0;
   color: var(--olive);
   margin: 0;
@@ -412,7 +416,7 @@ video::-webkit-media-controls-overlay-play-button {
 /* room for the script's tall J and the y's tail, so nothing is cut */
 .hero-names > .nm,
 .finale-card .names > .nm {
-  padding: 0.1em 0.25em 0.15em;
+  padding: 0.02em 0.25em 0.06em;
 }
 /* the "With love" & is script too, so give it more room under the y's tail */
 .finale-card .names > .nm:first-child {
@@ -426,10 +430,10 @@ video::-webkit-media-controls-overlay-play-button {
 .hero-names .amp {
   font-family: var(--serif);
   font-style: italic;
-  font-size: 1.05em;
-  line-height: 1.1;
+  font-size: 0.8em;
+  line-height: 0.9;
   color: var(--gold);
-  margin: 1px 0;
+  margin: 0;
   text-shadow: none;
 }
 .hero-invite {
@@ -438,7 +442,7 @@ video::-webkit-media-controls-overlay-play-button {
   line-height: 1.55;
   text-transform: uppercase;
   color: var(--olive-dark);
-  margin: 12px 0 0;
+  margin: 6px 0 0;
   font-family: var(--display);
 }
 .hero-orn {
@@ -447,7 +451,7 @@ video::-webkit-media-controls-overlay-play-button {
   justify-content: center;
   gap: 8px;
   width: 74%;
-  margin: 12px auto 0;
+  margin: 8px auto 0;
 }
 .hero-orn .ln {
   height: 1px;
@@ -482,7 +486,7 @@ video::-webkit-media-controls-overlay-play-button {
 .hd-wrap {
   position: relative;
   width: fit-content;
-  margin: 10px auto 0;
+  margin: 6px auto 0;
 }
 .hd-sprig-wrap {
   position: absolute;
@@ -539,7 +543,7 @@ video::-webkit-media-controls-overlay-play-button {
   line-height: 1;
   color: var(--olive);
   display: block;
-  margin-top: 2px;
+  margin-top: 0;
 }
 .hd-day {
   letter-spacing: 0.26em;
@@ -567,10 +571,10 @@ video::-webkit-media-controls-overlay-play-button {
     font-size: 34px;
   }
   .hero-orn {
-    margin-top: 12px;
+    margin-top: 8px;
   }
   .hd-wrap {
-    margin-top: 11px;
+    margin-top: 6px;
   }
 }
 @media (max-height: 680px) {
